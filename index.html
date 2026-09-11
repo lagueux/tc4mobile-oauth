@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>tc4mobile</title>
+<script>
+  // Box (and any provider whose console refuses a custom-scheme redirect)
+  // is registered to redirect here over https. This page forwards the
+  // authorization result — untouched — to the app's own scheme, which the
+  // app's ASWebAuthenticationSession is listening for. Nothing is stored or
+  // sent anywhere else; the ?code=…&state=… lives only in this browser.
+  (function () {
+    var target = "tc4mobile://oauth/box" + window.location.search + window.location.hash;
+    window.location.replace(target);
+    window.addEventListener("DOMContentLoaded", function () {
+      var link = document.getElementById("open");
+      if (link) { link.href = target; }
+    });
+  })();
+</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         text-align: center; padding: 2.5rem 1.5rem; color: #1d1d1f; }
+  a { color: #0071e3; }
+</style>
+</head>
+<body>
+  <p>Returning you to tc4mobile…</p>
+  <p><a id="open" href="tc4mobile://oauth/box">Tap here if it doesn’t happen automatically.</a></p>
+</body>
+</html>
