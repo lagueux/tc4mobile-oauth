@@ -1,0 +1,2 @@
+# Orca workspace configuration — static GitHub Pages repo; no setup script or secrets required.
+setupAgentStartupPolicy: wait-for-setup
