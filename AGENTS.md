@@ -8,8 +8,7 @@
   - `README.md` — repository overview and live GitHub Pages URL.
 
 ## Project Tracking & Specs
-- Kanban Board: [tc4 project board](https://github.com/users/lagueux/projects/2) (private)
-- Product Binder: [lagueux/tc4binder](https://github.com/lagueux/tc4binder) (private)
+- Product specifications and issue tracking live in the project's private internal binder and project board (intentionally omitted as URLs/names here because this repository's `main` root is published directly over HTTPS via GitHub Pages).
 
 ## Commands (Deterministic Verification)
 - Setup: None required (no build step, package manager, or runtime dependencies).
@@ -30,7 +29,8 @@
 - **No AI attribution lines** anywhere — commits, PR titles, PR bodies, code, or docs (no co-author trailers or tool-generation notices).
 - **Squash-merge only** into `main`.
 - **Red -> Green regression test on bug fixes** — reproduce and verify the failing behavior before applying a fix, and confirm the verified fix passes afterward.
-- **Never commit secrets** — this is a public repository served live on GitHub Pages. Never add OAuth client credentials, tokens, personal machine paths, or internal host details.
+- **Never commit secrets** — this is a public repository served live on GitHub Pages. Never add OAuth client credentials, tokens, or sensitive configuration values.
+- **Public web-root hygiene** — because GitHub Pages publishes `main` (`/`) directly over HTTPS, never include private URLs, private repository or board names, internal links, internal hostnames, or local machine paths in any tracked file.
 - **Never run `git clean -x` or `git clean -X`**.
 - **Zero storage and zero exfiltration in `index.html`** — the bounce page must remain a self-contained static HTML page that forwards query and hash parameters untouched to `tc4mobile://oauth/box` without third-party scripts, analytics, external requests, cookies, `localStorage`, or `sessionStorage`.
 - **Preserve fallback link and `noindex`** — keep `<meta name="robots" content="noindex">` and keep the manual fallback link (`id="open"`) updated with the full redirect target.
